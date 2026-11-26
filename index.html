@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="	https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <aside
+          id="sidebar"
+          class="col-md-3 col-lg-2 collapse d-md-block bg-black min-vh-100 p-3"
+          data-bs-theme="dark"
+        >
+          <a
+            class="navbar-brand d-flex align-items-center justify-content-center"
+            style="height: 100px"
+          >
+            <img
+              id="logo-brand"
+              src="assets/Srharpia-logo-tipografia (2).svg"
+              alt="logo"
+            />
+          </a>
+          <ul class="nav flex-column">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#"
+                >Dashboard</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Serviços</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Tracing</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Logs</a>
+            </li>
+          </ul>
+        </aside>
+
+        <div class="col-md-9 col-lg-10 d-flex flex-column p-0">
+          <header
+            class="bg-dark text-white p-4 d-flex justify-content-between"
+            data-bs-theme="dark"
+          >
+            <h1>logo</h1>
+            <button
+              class="navbar-toggler d-md-none"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#sidebar"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </header>
+
+          <main class="p-4 flex-grow-1 bg-dark">
+            <h2>Conteúdo</h2>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
