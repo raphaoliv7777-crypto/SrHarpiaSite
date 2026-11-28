@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>SrHarpia - Logs</title>
+  </head>
+  <body>
+    <div class="container-fluid p-0">
+      <div class="d-flex flex-column flex-md-row min-vh-100">
+        <aside
+          id="sidebar"
+          class="collapse d-md-block flex-shrink-0 bg-black p-3"
+          data-bs-theme="dark"
+        >
+          <a
+            class="navbar-brand d-flex align-items-center justify-content-center"
+            href="index.html"
+            style="height: 100px"
+          >
+            <img
+              id="logo-brand"
+              src="assets/Srharpia-logo-tipografia (2).svg"
+              alt="logo"
+            />
+          </a>
+          <ul class="nav flex-column gap-1">
+            <li class="nav-item">
+              <a
+                class="nav-link d-flex align-items-center gap-3 py-2 px-3 rounded-3 text-white"
+                href="index.html"
+              >
+                <svg
+                  class="menu-icon flex-shrink-0"
+                  viewBox="0 0 32 36"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 21.001C18.1833 21.0012 18.3328 21.1497 18.333 21.333V28H13.668V21.333C13.6682 21.1497 13.8167 21.0012 14 21.001H18ZM16 6.60156C17.4797 6.60156 18.7217 7.66646 21.2061 9.7959L22.5401 10.9385C23.9145 12.1166 24.6019 12.7063 24.9678 13.502C25.3335 14.2975 25.333 15.2027 25.333 17.0127V22.667C25.333 25.1806 25.3335 26.4377 24.5527 27.2188C23.8072 27.9643 22.6274 27.9975 20.335 27.999V21.333C20.3348 20.0441 19.289 18.9992 18 18.999H14C12.7111 18.9992 11.6662 20.0441 11.666 21.333V27.999C9.37295 27.9975 8.19295 27.9644 7.44728 27.2188C6.66656 26.4377 6.66701 25.1806 6.66701 22.667V17.0127C6.66701 15.2027 6.66651 14.2975 7.03224 13.502C7.39818 12.7063 8.08554 12.1166 9.45998 10.9385L10.794 9.7959C13.2783 7.66646 14.5203 6.60156 16 6.60156Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link d-flex align-items-center gap-3 py-2 px-3 rounded-3 text-white"
+                href="servicos.html"
+              >
+                <svg
+                  class="menu-icon flex-shrink-0"
+                  viewBox="0 0 25 25"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <circle cx="12.5" cy="12.5" r="4.16667" fill="currentColor" />
+                  <circle cx="18.75" cy="19.7917" r="2.08333" fill="currentColor" />
+                  <circle cx="19.7916" cy="5.20833" r="3.125" fill="currentColor" />
+                  <circle cx="5.72917" cy="5.72917" r="2.60417" fill="currentColor" />
+                  <circle cx="5.72921" cy="19.2708" r="3.64583" fill="currentColor" />
+                  <path
+                    d="M19.5632 19.1404L18.7498 19.7918L17.9363 20.4422L15.1619 16.9754C15.7668 16.6148 16.2918 16.1355 16.7058 15.5691L19.5632 19.1404ZM8.15405 15.3709C8.5411 15.9556 9.04311 16.4572 9.62769 16.8445L8.02808 18.4451L7.29175 17.7078L6.55444 16.9715L8.15405 15.3709ZM9.62769 8.15504C9.0435 8.54201 8.54199 9.04352 8.15503 9.6277L5.51343 6.9861L6.98608 5.51344L9.62769 8.15504ZM17.7078 7.29176L18.4451 8.02809L16.8445 9.6277C16.4572 9.04312 15.9556 8.54111 15.3708 8.15407L16.9714 6.55446L17.7078 7.29176Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span>Serviços</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link d-flex align-items-center gap-3 py-2 px-3 rounded-3 text-white"
+                href="tracing.html"
+              >
+                <svg
+                  class="menu-icon flex-shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 12H7L9.5 5L14.5 19L17 12H21"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>Tracing</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link d-flex align-items-center gap-3 py-2 px-3 rounded-3 text-white active"
+                aria-current="page"
+                href="logs.html"
+              >
+                <svg
+                  class="menu-icon flex-shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 4C3.89543 4 3 4.89543 3 6V18C3 19.1046 3.89543 20 5 20H19C20.1046 20 21 19.1046 21 18V6C21 4.89543 20.1046 4 19 4H5ZM7 8H17V10H7V8ZM7 12H17V14H7V12ZM7 16H13V18H7V16Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span>Logs</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <div class="flex-grow-1 d-flex flex-column">
+          <header
+            class="bg-dark text-white p-4 d-flex justify-content-between"
+            data-bs-theme="dark"
+          >
+            <span>qualquer coisa</span>
+            <button
+              class="navbar-toggler d-md-none"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#sidebar"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </header>
+
+          <main class="p-4 flex-grow-1 bg-dark text-white">
+            <h2>Logs</h2>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -2,3 +2,27 @@
   width: 200px;
   filter: brightness(100);
 }
+
+#sidebar .nav-link {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#sidebar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+#sidebar .menu-icon {
+  width: 22px;
+  height: 22px;
+}
+
+#sidebar .nav-link.active,
+#sidebar .nav-link:active {
+  color: #d7ff00 !important;
+}
+
+@media (min-width: 768px) {
+  #sidebar {
+    width: 250px;
+  }
+}
