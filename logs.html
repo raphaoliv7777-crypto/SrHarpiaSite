@@ -15,7 +15,7 @@
       <div class="d-flex flex-column flex-md-row min-vh-100">
         <aside
           id="sidebar"
-          class="collapse d-md-block flex-shrink-0 bg-black p-3"
+          class="collapse d-md-block flex-shrink-0 bg-dark p-3"
           data-bs-theme="dark"
         >
           <a
@@ -144,10 +144,30 @@
 
         <div class="flex-grow-1 d-flex flex-column">
           <header
-            class="bg-dark text-white p-4 d-flex justify-content-between"
+            class="bg-black text-white p-4 d-flex justify-content-between align-items-center"
             data-bs-theme="dark"
           >
-            <span>qualquer coisa</span>
+            <h1>LOGS</h1>
+            <div class="d-flex align-items-center gap-3">
+              <button class="btn-search bg-transparent border-0 p-0">
+                <img
+                  src="assets/search_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt="botão pesquisar"
+                />
+              </button>
+              <button class="btn-edit bg-transparent border-0 p-0">
+                <img
+                  src="assets/edit_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt="botão de editar"
+                />
+              </button>
+              <button
+                class="icon-profile rounded-circle bg-white text-black border-0 d-flex align-items-center justify-content-center fw-bold"
+              >
+                DL
+              </button>
+            </div>
+
             <button
               class="navbar-toggler d-md-none"
               type="button"
@@ -158,7 +178,7 @@
             </button>
           </header>
 
-          <main class="p-4 flex-grow-1 bg-dark text-white">
+          <main class="p-4 flex-grow-1 bg-black text-white">
             <h2>Logs</h2>
           </main>
         </div>
