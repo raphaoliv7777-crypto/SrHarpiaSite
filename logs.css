@@ -1,0 +1,24 @@
+
+.mainDiv{
+    width: 100%;
+    height: 100%;
+    border: solid white;
+}
+
+
+.headerindicadores{
+    display: flex;
+    flex-direction: inline;
+    
+    width: 100%;
+    height: 17%; 
+    border: solid rgb(1, 90, 255);
+}
+
+.Indicador{
+    width: 25%;
+    height: 100%;
+    border: solid green;
+    
+
+}
