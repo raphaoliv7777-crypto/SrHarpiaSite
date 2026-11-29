@@ -1,24 +1,200 @@
 
-.mainDiv{
+.mainDiv {
     width: 100%;
-    height: 100%;
-    border: solid white;
-}
-
-
-.headerindicadores{
+    min-height: 100%;
     display: flex;
-    flex-direction: inline;
-    
-    width: 100%;
-    height: 17%; 
-    border: solid rgb(1, 90, 255);
+    flex-direction: column;
+    gap: 10px;
 }
 
-.Indicador{
+.headerindicadores {
+    display: flex;
+    width: 100%;
+    height: 75px;
+    background-color: #191919;
+    border: 1px solid #303030;
+    border-radius: 5px;
+}
+
+.Indicador {
     width: 25%;
     height: 100%;
-    border: solid green;
-    
+    padding: 10px;
+    border-right: 1px solid #303030;
+}
 
+.Indicador h3 {
+    font-size: 15px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.Indicador span {
+    font-size: 9px;
+    color: #777;
+}
+
+.erro {
+    color: #ff3535;
+}
+
+.aviso {
+    color: #ffc400;
+}
+
+.painelLogs {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-height: 350px;
+    padding: 10px;
+    gap: 10px;
+    background-color: #151515;
+    border: 1px solid #303030;
+    border-radius: 5px;
+}
+
+.barraPesquisa {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+}
+
+.barraPesquisa input {
+    flex-grow: 1;
+    min-width: 100px;
+    height: 28px;
+    background-color: #202020;
+    border: 1px solid #303030;
+    color: white;
+    font-size: 10px;
+    outline: none;
+}
+
+.barraPesquisa input::placeholder {
+    color: #777;
+}
+
+.barraPesquisa select,
+.barraPesquisa button {
+    height: 28px;
+    background-color: #202020;
+    border: 1px solid #303030;
+    color: #aaa;
+    font-size: 10px;
+}
+
+.filtrosLogs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.botoesNiveis {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nivel {
+    background-color: transparent;
+    border: none;
+    color: #777;
+    font-size: 10px;
+}
+
+.nivel.ativo {
+    background-color: #303030;
+    color: white;
+    border-radius: 3px;
+}
+
+.statusAtivo {
+    color: #00d878;
+    font-size: 10px;
+}
+
+.bolinha {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background-color: #00d878;
+    border-radius: 50%;
+}
+
+.quantidadeLogs {
+    color: #777;
+    font-size: 9px;
+}
+
+.tabelaLogs {
+    width: 100%;
+    flex-grow: 1;
+    min-height: 200px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.linhaTabela {
+    display: grid;
+    grid-template-columns: 100px 75px 100px 1fr;
+    align-items: center;
+    min-height: 26px;
+    border-bottom: 1px solid #292929;
+    padding: 0 5px;
+    font-family: monospace;
+    font-size: 10px;
+}
+
+.linhaTabela div {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.infoLog {
+    color: #00dc75;
+}
+
+.warnLog {
+    color: #ffc400;
+}
+
+.errorLog {
+    color: #ff3535;
+}
+
+.debugLog {
+    color: #a78bfa;
+}
+
+.horarioLog {
+    color: #777;
+}
+
+.servicoLog {
+    color: #aaa;
+}
+
+.mensagemLog {
+    color: #ddd;
+}
+
+.rodapeLogs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 9px;
+    border-top: 1px solid #303030;
+    color: #777;
+    font-size: 9px;
+}
+
+.rodapeLogs button {
+    background-color: transparent;
+    border: 1px solid #303030;
+    border-radius: 4px;
+    color: #aaa;
+    font-size: 10px;
 }
