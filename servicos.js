@@ -37,32 +37,92 @@ const kafkaEvents = criarNo("kafka-events", "Infra", "ok", 1, 1, 820, 600);
 const stripeApi = criarNo("stripe-api", "Externos", "error", 1, 0, 1080, 300);
 const emailProvider = criarNo("email-provider", "Externos", "ok", 1, 0, 1340, 500);
 
-// Conexões entre os serviços
+// Conexões com latência estática (ms)
 const conexoes = [
-  [webFrontend, apiGateway],
-  [apiGateway, authService],
-  [apiGateway, catalogService],
-  [apiGateway, cartService],
-  [apiGateway, orderService],
-  [authService, redisCache],
-  [catalogService, redisCache],
-  [cartService, redisCache],
-  [orderService, paymentService],
-  [orderService, inventoryService],
-  [orderService, postgresOrders],
-  [orderService, kafkaEvents],
-  [paymentService, stripeApi],
-  [kafkaEvents, notificationService],
-  [notificationService, emailProvider],
+  { origem: webFrontend, destino: apiGateway, latencia: 24 },
+  { origem: apiGateway, destino: authService, latencia: 62 },
+  { origem: apiGateway, destino: catalogService, latencia: 95 },
+  { origem: apiGateway, destino: cartService, latencia: 78 },
+  { origem: apiGateway, destino: orderService, latencia: 190 },
+  { origem: authService, destino: redisCache, latencia: 8 },
+  { origem: catalogService, destino: redisCache, latencia: 12 },
+  { origem: cartService, destino: redisCache, latencia: 11 },
+  { origem: orderService, destino: paymentService, latencia: 265 },
+  { origem: orderService, destino: inventoryService, latencia: 88 },
+  { origem: orderService, destino: postgresOrders, latencia: 145 },
+  { origem: orderService, destino: kafkaEvents, latencia: 19 },
+  { origem: paymentService, destino: stripeApi, latencia: 410 },
+  { origem: kafkaEvents, destino: notificationService, latencia: 35 },
+  { origem: notificationService, destino: emailProvider, latencia: 210 },
 ];
 
-conexoes.forEach(([origem, destino]) => {
+conexoes.forEach(({ origem, destino }) => {
   editor.addConnection(origem, destino, "output_1", "input_1");
 });
 
-// Ajuste inicial de zoom para caber o mapa na tela
+function corLatencia(ms) {
+  if (ms >= 300) return "#ef4444";
+  if (ms >= 150) return "#f59e0b";
+  return "#22c55e";
+}
+
+function atualizarLabelsConexoes() {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  conexoes.forEach(({ origem, destino, latencia }) => {
+    const svg = container.querySelector(
+      `svg.connection.node_out_node-${origem}.node_in_node-${destino}`
+    );
+    if (!svg) return;
+
+    const path = svg.querySelector("path.main-path");
+    if (!path) return;
+
+    const cor = corLatencia(latencia);
+    path.style.stroke = cor;
+
+    const meio = path.getPointAtLength(path.getTotalLength() / 2);
+    const texto = `${latencia} ms`;
+
+    let grupo = svg.querySelector("g.edge-label");
+    if (!grupo) {
+      grupo = document.createElementNS(SVG_NS, "g");
+      grupo.setAttribute("class", "edge-label");
+
+      const rect = document.createElementNS(SVG_NS, "rect");
+      rect.setAttribute("rx", "4");
+      rect.setAttribute("ry", "4");
+      rect.setAttribute("width", "54");
+      rect.setAttribute("height", "20");
+
+      const text = document.createElementNS(SVG_NS, "text");
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("dominant-baseline", "central");
+      text.textContent = texto;
+
+      grupo.appendChild(rect);
+      grupo.appendChild(text);
+      svg.appendChild(grupo);
+    }
+
+    const rect = grupo.querySelector("rect");
+    const text = grupo.querySelector("text");
+    rect.setAttribute("x", meio.x - 27);
+    rect.setAttribute("y", meio.y - 10);
+    rect.setAttribute("stroke", cor);
+    text.setAttribute("x", meio.x);
+    text.setAttribute("y", meio.y);
+    text.setAttribute("fill", cor);
+  });
+}
+
+// Ajuste inicial de zoom e desenho das latências
 editor.zoom = 0.8;
 editor.zoom_refresh();
+atualizarLabelsConexoes();
+
+// Mantém as etiquetas acompanhando a linha ao arrastar um nó
+editor.on("nodeMoved", atualizarLabelsConexoes);
 
 document.getElementById("zoom-in").addEventListener("click", () => editor.zoom_in());
 document.getElementById("zoom-out").addEventListener("click", () => editor.zoom_out());

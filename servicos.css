@@ -35,9 +35,24 @@
   height: 12px;
 }
 
+.drawflow .connection {
+  overflow: visible;
+}
+
 .drawflow .connection .main-path {
   stroke: #d7ff00;
   stroke-width: 2px;
+}
+
+.edge-label rect {
+  fill: #121417;
+  stroke-width: 1px;
+}
+
+.edge-label text {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .node-box {
