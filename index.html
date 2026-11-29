@@ -164,6 +164,16 @@
                 />
               </button>
               <button
+                id="abrir"
+                class="btn-create bg-transparent border-0 p-0"
+                type="button"
+              >
+                <img
+                  src="assets/add_circle_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt="botão criar widget"
+                />
+              </button>
+              <button
                 id="edit-btn"
                 class="btn-edit bg-transparent border-0 p-0"
                 type="button"
@@ -197,10 +207,120 @@
       </div>
     </div>
 
+    <dialog
+      id="popup"
+      class="bg-dark text-white border border-secondary rounded-3 p-4"
+      data-bs-theme="dark"
+    >
+      <h5 class="mb-3">Adicionar widget</h5>
+      <div class="d-flex flex-column gap-2 mb-4">
+        <label class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="tipo"
+            value="stat-servicos"
+            checked
+          />
+          <span class="form-check-label">Card — Serviços saudáveis</span>
+        </label>
+        <label class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="tipo"
+            value="stat-alertas"
+          />
+          <span class="form-check-label">Card — Alertas ativos</span>
+        </label>
+        <label class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="tipo"
+            value="stat-latencia"
+          />
+          <span class="form-check-label">Card — Latência P95</span>
+        </label>
+        <label class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="tipo"
+            value="stat-erros"
+          />
+          <span class="form-check-label">Card — Erros (5xx)</span>
+        </label>
+        <label class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="tipo"
+            value="line-latencia"
+          />
+          <span class="form-check-label">Linha — Latência da Aplicação</span>
+        </label>
+        <label class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="tipo"
+            value="donut-http"
+          />
+          <span class="form-check-label">Donut — Status HTTP</span>
+        </label>
+        <label class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="tipo"
+            value="line-servidores"
+          />
+          <span class="form-check-label">Linha — Saúde dos Servidores</span>
+        </label>
+        <label class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="tipo"
+            value="bar-latencia-servicos"
+          />
+          <span class="form-check-label">Barras — Latência P95 por Serviço</span>
+        </label>
+        <label class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="tipo"
+            value="bar-erros-camada"
+          />
+          <span class="form-check-label">Barras — Erros e Alertas por Camada</span>
+        </label>
+        <label class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="tipo"
+            value="bar-saturacao"
+          />
+          <span class="form-check-label">Barras — Saturação de Infra e Externos</span>
+        </label>
+      </div>
+      <div class="d-flex justify-content-end gap-2">
+        <button id="cancelar" type="button" class="btn btn-outline-secondary">
+          Cancelar
+        </button>
+        <button id="confirmar" type="button" class="btn btn-confirmar fw-semibold">
+          Adicionar
+        </button>
+      </div>
+    </dialog>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gridstack@11/dist/gridstack-all.js"></script>
     <script src="renderers.js"></script>
     <script src="main.js"></script>
+    <script src="popup.js"></script>
   </body>
 </html>

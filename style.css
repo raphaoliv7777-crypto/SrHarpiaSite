@@ -35,8 +35,23 @@
 }
 
 .btn-search img,
+.btn-create img,
 .btn-edit img {
   filter: brightness(0) invert(1);
+}
+
+#popup::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.btn-confirmar {
+  background-color: #d7ff00;
+  color: #000000;
+}
+
+.btn-confirmar:hover {
+  background-color: #c2e600;
+  color: #000000;
 }
 
 #edit-btn.active {

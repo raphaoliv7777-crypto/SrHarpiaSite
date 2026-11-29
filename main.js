@@ -53,6 +53,7 @@ if (inputPesquisa) {
 
 const DASHBOARD_FALLBACK = [
   {
+    id: "stat-servicos",
     x: 0,
     y: 0,
     w: 3,
@@ -69,6 +70,7 @@ const DASHBOARD_FALLBACK = [
     },
   },
   {
+    id: "stat-alertas",
     x: 3,
     y: 0,
     w: 3,
@@ -86,6 +88,7 @@ const DASHBOARD_FALLBACK = [
     },
   },
   {
+    id: "stat-latencia",
     x: 6,
     y: 0,
     w: 3,
@@ -101,6 +104,7 @@ const DASHBOARD_FALLBACK = [
     },
   },
   {
+    id: "stat-erros",
     x: 9,
     y: 0,
     w: 3,
@@ -116,6 +120,7 @@ const DASHBOARD_FALLBACK = [
     },
   },
   {
+    id: "line-latencia",
     x: 0,
     y: 2,
     w: 8,
@@ -176,6 +181,7 @@ const DASHBOARD_FALLBACK = [
     },
   },
   {
+    id: "donut-http",
     x: 8,
     y: 2,
     w: 4,
@@ -197,6 +203,7 @@ const DASHBOARD_FALLBACK = [
     },
   },
   {
+    id: "line-servidores",
     x: 0,
     y: 6,
     w: 6,
@@ -249,6 +256,7 @@ const DASHBOARD_FALLBACK = [
     },
   },
   {
+    id: "bar-latencia-servicos",
     x: 6,
     y: 6,
     w: 6,
@@ -278,6 +286,7 @@ const DASHBOARD_FALLBACK = [
     },
   },
   {
+    id: "bar-erros-camada",
     x: 0,
     y: 10,
     w: 7,
@@ -302,6 +311,7 @@ const DASHBOARD_FALLBACK = [
     },
   },
   {
+    id: "bar-saturacao",
     x: 7,
     y: 10,
     w: 5,
@@ -360,16 +370,18 @@ function restartDashboard() {
   carregarDashboard();
 }
 
-function iniciarBotoes() {
+function iniciarBotoes(escopo = document) {
   caixaOptions = document.querySelectorAll(".options");
-  caixaOptions.forEach((caixa) => (caixa.style.display = "none"));
+  escopo.querySelectorAll(".options").forEach((caixa) => {
+    caixa.style.display = editBntActived ? "flex" : "none";
+  });
 
-  let buttonDelete = document.querySelectorAll(".btn-delete");
+  let buttonDelete = escopo.querySelectorAll(".btn-delete");
   buttonDelete.forEach((botao) => {
     botao.addEventListener("click", deleteWidget);
   });
 
-  let btnCor = document.querySelectorAll(".btn-cor");
+  let btnCor = escopo.querySelectorAll(".btn-cor");
   const cores = ["#1b2e30", "#1b2f20", "#2a1e33", "#212529"];
 
   btnCor.forEach(function (botao) {
