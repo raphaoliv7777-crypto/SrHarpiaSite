@@ -89,27 +89,110 @@
           </button>
         </header>
 
-        <main class="p-4 flex-grow-1 bg-black text-white">
-          <div class="mainDiv">
-            <div class="headerindicadores">
-             
-                <div class="Indicador"></div>
-                <div class="Indicador"></div>
-                <div class="Indicador"></div>
-                <div class="Indicador"></div>
+        
+<main class="p-4 flex-grow-1 bg-black text-white">
+  <div class="mainDiv">
 
-            </div>
-
-
-
-
-          </div>
+    <div class="headerindicadores">
+      <div class="Indicador">
+        <h3 id="totalLogs">402</h3>
+        <span>eventos no período</span>
       </div>
-      </main>
+
+      <div class="Indicador">
+        <h3 class="erro" id="totalErros">10</h3>
+        <span>erros</span>
+      </div>
+
+      <div class="Indicador">
+        <h3 class="aviso" id="totalAvisos">27</h3>
+        <span>avisos</span>
+      </div>
+
+      <div class="Indicador">
+        <h3 id="percentualErros">2,5%</h3>
+        <span>taxa de erro</span>
+      </div>
+    </div>
+
+    <div class="painelLogs">
+
+      <div class="barraPesquisa">
+        <input type="text" id="pesquisaLogs" placeholder="⌕  Buscar mensagem, trace id ou host">
+
+        <button id="botaoRegra">+ Regra</button>
+
+        <select id="filtroServico">
+          <option value="">Todo serviço</option>
+          <option value="worker">worker</option>
+          <option value="nginx">nginx</option>
+          <option value="api-gateway">api-gateway</option>
+          <option value="data-service">data-service</option>
+          <option value="queue">queue</option>
+          <option value="cache-redis">cache-redis</option>
+        </select>
+
+        <select id="filtroHost">
+          <option value="">Todo host</option>
+          <option value="srv-01">srv-01</option>
+          <option value="srv-02">srv-02</option>
+          <option value="srv-03">srv-03</option>
+        </select>
+
+        <button id="botaoFiltro">+ Filtro</button>
+      </div>
+
+      <div class="filtrosLogs">
+        <div class="botoesNiveis">
+          <button class="nivel ativo" data-nivel="Todos">Todos</button>
+          <button class="nivel" data-nivel="Info">Info</button>
+          <button class="nivel" data-nivel="Warn">Warn</button>
+          <button class="nivel" data-nivel="Error">Error</button>
+          <button class="nivel" data-nivel="Debug">Debug</button>
+          <span class="statusAtivo">
+            <span class="bolinha"></span>
+            Ao vivo
+          </span>
+        </div>
+
+        <div class="quantidadeLogs">
+          <span id="logsVisiveis">18</span> visíveis
+          &nbsp;
+          <span id="logsTotais">402</span> no total
+          &nbsp;
+          <span>ao vivo</span>
+        </div>
+      </div>
+
+      <div class="tabelaLogs">
+
+        <div class="linhaTabela cabecalhoTabela">
+          <div>Horário</div>
+          <div>Nível</div>
+          <div>Serviço</div>
+          <div>Mensagem</div>
+        </div>
+
+        <div id="listaLogs"></div>
+
+      </div>
+
+      <div class="rodapeLogs">
+        <span>Atualização automática dos registros em tempo real</span>
+
+        <button id="limparLogs">▢ Limpar</button>
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
     </div>
   </div>
   </div>
 
+  <script src="logs.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
