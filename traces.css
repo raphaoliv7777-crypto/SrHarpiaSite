@@ -1,0 +1,44 @@
+.trace-bar {
+  height: 6px;
+  width: 110px;
+}
+
+.trace-w-5 {
+  width: 5%;
+}
+
+.trace-w-9 {
+  width: 9%;
+}
+
+.trace-w-12 {
+  width: 12%;
+}
+
+.trace-w-15 {
+  width: 15%;
+}
+
+.trace-w-20 {
+  width: 20%;
+}
+
+.trace-w-30 {
+  width: 30%;
+}
+
+.trace-w-42 {
+  width: 42%;
+}
+
+.trace-w-55 {
+  width: 55%;
+}
+
+.trace-w-72 {
+  width: 72%;
+}
+
+.trace-w-92 {
+  width: 92%;
+}
