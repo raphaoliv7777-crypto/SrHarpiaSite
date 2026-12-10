@@ -72,8 +72,12 @@
       </aside>
 
       <div class="flex-grow-1 d-flex flex-column">
-        <header class="bg-black text-white p-4 d-flex justify-content-between align-items-center" data-bs-theme="dark">
-          <h1>LOGS</h1>
+        <header class="bg-black text-white p-4 d-flex flex-wrap justify-content-between align-items-center gap-3" data-bs-theme="dark">
+          <h1 class="mb-0">LOGS</h1>
+          <button class="navbar-toggler d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="w-100 d-md-none"></div>
           <div class="d-flex align-items-center gap-3">
             <button class="btn-search bg-transparent border-0 p-0">
               <img src="assets/search_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="botão pesquisar" />
@@ -83,10 +87,6 @@
               DL
             </button>
           </div>
-
-          <button class="navbar-toggler d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar">
-            <span class="navbar-toggler-icon"></span>
-          </button>
         </header>
 
         
