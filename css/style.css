@@ -1,6 +1,6 @@
 #logo-brand {
   width: 200px;
-  filter: brightness(100);
+  filter: brightness(0) invert(1);
 }
 
 #sidebar .nav-link {
